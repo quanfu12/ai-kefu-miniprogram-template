@@ -1,0 +1,38 @@
+/* chat.wxss */
+.container { display: flex; flex-direction: column; height: 100vh; background-color: #ededed; }
+
+.message-list { flex: 1; padding: 20rpx 24rpx; box-sizing: border-box; overflow: hidden; }
+
+.welcome { text-align: center; margin-top: 120rpx; color: #999; }
+.welcome-icon { font-size: 100rpx; }
+.welcome-text { font-size: 34rpx; color: #333; margin-top: 20rpx; }
+.welcome-sub { font-size: 26rpx; margin-top: 12rpx; }
+.quick-list { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 48rpx; padding: 0 40rpx; }
+.quick-item { background-color: #fff; color: #07c160; font-size: 28rpx; padding: 16rpx 32rpx; border-radius: 40rpx; margin: 12rpx; box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.05); }
+.quick-item:active { background-color: #f2f2f2; }
+
+.msg-row { display: flex; align-items: flex-start; margin-bottom: 32rpx; }
+.msg-left { justify-content: flex-start; }
+.msg-right { justify-content: flex-end; }
+
+.avatar { width: 72rpx; height: 72rpx; border-radius: 12rpx; display: flex; align-items: center; justify-content: center; font-size: 36rpx; flex-shrink: 0; }
+.avatar-ai { background-color: #07c160; margin-right: 16rpx; }
+.avatar-user { background-color: #576b95; color: #fff; font-size: 28rpx; margin-left: 16rpx; }
+
+.bubble { max-width: 480rpx; padding: 20rpx 24rpx; border-radius: 12rpx; font-size: 30rpx; line-height: 1.5; word-break: break-all; }
+.bubble-ai { background-color: #fff; color: #333; }
+.bubble-user { background-color: #95ec69; color: #333; }
+
+.product-img { display: block; width: 360rpx; max-width: 100%; margin-top: 16rpx; border-radius: 12rpx; }
+
+.typing { display: flex; align-items: center; height: 36rpx; }
+.dot { width: 12rpx; height: 12rpx; border-radius: 50%; background-color: #bbb; margin: 0 6rpx; animation: blink 1.2s infinite both; }
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes blink { 0%,80%,100% { opacity: 0.3; } 40% { opacity: 1; } }
+
+.input-bar { display: flex; align-items: center; padding: 16rpx 24rpx; padding-bottom: calc(16rpx + env(safe-area-inset-bottom)); background-color: #f7f7f7; border-top: 1rpx solid #e0e0e0; }
+.input-box { flex: 1; height: 72rpx; background-color: #fff; border-radius: 12rpx; padding: 0 24rpx; font-size: 30rpx; }
+.send-btn { margin: 0 0 0 16rpx; padding: 0 32rpx; height: 72rpx; line-height: 72rpx; font-size: 30rpx; border-radius: 12rpx; background-color: #cccccc; color: #fff; }
+.send-btn-active { background-color: #07c160; }
+.send-btn::after { border: none; }

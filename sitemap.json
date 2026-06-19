@@ -1,0 +1,6 @@
+{
+  "desc": "sitemap 配置，详见官方文档",
+  "rules": [
+    { "action": "allow", "page": "*" }
+  ]
+}
