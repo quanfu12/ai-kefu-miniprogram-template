@@ -59,7 +59,7 @@ try {
 
   require(path.join(root, 'pages', 'chat', 'chat.js'));
   const chat = instantiate();
-  Array.isArray(chat.matchProductImages('随便一句话')) ? ok('配图匹配可运行（无图返回空）') : bad('配图匹配异常');
+  Array.isArray(chat.buildSegments('随便一句话')) ? ok('段落配图可运行（无图返回纯文字段）') : bad('段落配图异常');
   chat.appendAiReply('你好，这里是客服');
   const last = chat.data.messages[chat.data.messages.length - 1];
   (last && last.role === 'assistant') ? ok('appendAiReply 正常') : bad('appendAiReply 异常');

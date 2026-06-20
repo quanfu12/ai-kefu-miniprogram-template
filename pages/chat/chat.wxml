@@ -32,19 +32,25 @@
     >
       <view class="avatar avatar-ai" wx:if="{{item.role === 'assistant'}}">🤖</view>
       <view class="bubble {{item.role === 'user' ? 'bubble-user' : 'bubble-ai'}}">
-        <text>{{item.content}}</text>
-        <image
-          wx:for="{{item.images}}"
-          wx:for-item="img"
-          wx:key="*this"
-          src="{{img}}"
-          mode="widthFix"
-          class="product-img"
-          bindtap="previewImage"
-          binderror="onImgError"
-          data-msg="{{index}}"
-          data-src="{{img}}"
-        />
+        <!-- 用户消息：纯文本 -->
+        <text wx:if="{{item.role === 'user'}}">{{item.content}}</text>
+        <!-- AI 消息：按段落渲染，每段后面紧跟它对应的产品图 -->
+        <block wx:else>
+          <view class="seg" wx:for="{{item.segments}}" wx:for-item="seg" wx:for-index="si" wx:key="si">
+            <text>{{seg.text}}</text>
+            <image
+              wx:if="{{seg.image}}"
+              src="{{seg.image}}"
+              mode="widthFix"
+              class="product-img"
+              bindtap="previewImage"
+              binderror="onSegImgError"
+              data-msg="{{index}}"
+              data-seg="{{si}}"
+              data-src="{{seg.image}}"
+            />
+          </view>
+        </block>
       </view>
       <view class="avatar avatar-user" wx:if="{{item.role === 'user'}}">我</view>
     </view>

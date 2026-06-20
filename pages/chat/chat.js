@@ -51,19 +51,32 @@ Page({
   },
 
   appendAiReply(content) {
-    const images = this.matchProductImages(content);
-    const messages = this.data.messages.concat({ role: 'assistant', content, images });
+    // 按段落拆分，每段紧跟它提到的那个产品图（无产品时就是纯文字段落）
+    const segments = this.buildSegments(content);
+    const messages = this.data.messages.concat({ role: 'assistant', content, segments });
     this.setData({ messages, loading: false });
     this.scrollToBottom();
   },
 
-  matchProductImages(text) {
-    const images = [];
-    products.forEach((p) => {
-      if (!p.image) return;
-      if (p.keywords.some((kw) => text.includes(kw)) && images.indexOf(p.image) === -1) images.push(p.image);
+  // 把回复按行拆成段落，给每段配上它提到的产品图（同一张图只出现一次）
+  buildSegments(text) {
+    const used = {};
+    const segments = [];
+    text.split('\n').forEach((line) => {
+      if (line.trim() === '') return; // 跳过空行
+      let image = '';
+      for (let i = 0; i < products.length; i++) {
+        const p = products[i];
+        if (!p.image || used[p.image]) continue;
+        if (p.keywords.some((kw) => line.includes(kw))) {
+          image = p.image;
+          used[p.image] = true;
+          break;
+        }
+      }
+      segments.push({ text: line, image });
     });
-    return images;
+    return segments;
   },
 
   previewImage(e) {
@@ -71,13 +84,11 @@ Page({
     wx.previewImage({ current: src, urls: [src] });
   },
 
-  onImgError(e) {
-    const msgIndex = e.currentTarget.dataset.msg;
-    const src = e.currentTarget.dataset.src;
-    const msg = this.data.messages[msgIndex];
-    if (!msg || !msg.images) return;
-    const imgs = msg.images.filter((i) => i !== src);
-    this.setData({ ['messages[' + msgIndex + '].images']: imgs });
+  // 某段的图加载失败（照片还没放），就把那段的图去掉，避免空白框
+  onSegImgError(e) {
+    const mi = e.currentTarget.dataset.msg;
+    const si = e.currentTarget.dataset.seg;
+    this.setData({ ['messages[' + mi + '].segments[' + si + '].image']: '' });
   },
 
   scrollToBottom() {
